@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: 67fox-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: METAAPI_TOKEN
+        sync: false
+      - key: FERNET_KEY
+        sync: false
